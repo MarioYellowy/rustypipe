@@ -28,6 +28,7 @@
                 pkgs.just
                 pkgs.pre-commit
                 pkgs.cargo-nextest
+                pkgs.cargo-outdated
                 pkgs.yq
                 pkgs.direnv
             ];
