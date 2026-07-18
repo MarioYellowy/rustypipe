@@ -1,3 +1,12 @@
+default: fmt clippy
+
+fmt:
+    cargo fmt --all -- --check
+
+clippy:
+    cargo clippy --package rustypipe --tests -- -D warnings
+    cargo clippy --all --tests --features rss,userdata,indicatif,audiotag -- -D warnings
+
 test:
     # cargo test --features=rss,userdata
     cargo nextest run --workspace --features=rss,userdata --no-fail-fast --retries 1 -- --skip 'user_data::'
@@ -54,7 +63,7 @@ release crate="rustypipe":
     #!/usr/bin/env bash
     set -e
 
-    CRATE="{{crate}}"
+    CRATE="{{ crate }}"
     CHANGELOG="CHANGELOG.md"
 
     if [ "$CRATE" = "rustypipe" ]; then
